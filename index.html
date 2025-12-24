@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота з DOM</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #388E3C;
+        }
+
+        .red {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Практична робота з JavaScript (DOM)</h1>
+
+<!-- ЗАВДАННЯ 1 -->
+<section>
+    <h2>Завдання 1. Основи DOM</h2>
+    <h3 id="header">Привіт, світ!</h3>
+
+    <script>
+        console.log(document.getElementById("header").innerText);
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 2 -->
+<section>
+    <h2>Завдання 2. Зміна вмісту елемента</h2>
+    <p id="text">Цей текст зміниться.</p>
+    <button id="changeTextButton">Змінити текст</button>
+
+    <script>
+        document.getElementById("changeTextButton").onclick = function () {
+            document.getElementById("text").innerText = "Текст змінено!";
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 3 -->
+<section>
+    <h2>Завдання 3. Додавання елементів</h2>
+    <button id="addParagraphButton">Додати абзац</button>
+
+    <script>
+        document.getElementById("addParagraphButton").onclick = function () {
+            const newParagraph = document.createElement("p");
+            newParagraph.innerText = "Це новий абзац!";
+            document.body.appendChild(newParagraph);
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 4 -->
+<section>
+    <h2>Завдання 4. Видалення елементів</h2>
+    <button id="removeLastParagraph">Видалити останній абзац</button>
+
+    <script>
+        document.getElementById("removeLastParagraph").onclick = function () {
+            const paragraphs = document.getElementsByTagName("p");
+            if (paragraphs.length > 0) {
+                paragraphs[paragraphs.length - 1].remove();
+            }
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 5 -->
+<section>
+    <h2>Завдання 5. Зміна стилів</h2>
+    <button id="changeBackgroundColor">Змінити фон</button>
+
+    <script>
+        document.getElementById("changeBackgroundColor").onclick = function () {
+            document.body.style.backgroundColor = "lightblue";
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 6 -->
+<section>
+    <h2>Завдання 6. Обробка подій</h2>
+    <p id="hoverText">Наведіть курсор сюди, щоб змінити колір.</p>
+
+    <script>
+        const hoverText = document.getElementById("hoverText");
+
+        hoverText.onmouseover = function () {
+            this.style.color = "red";
+        };
+
+        hoverText.onmouseout = function () {
+            this.style.color = "black";
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 7 -->
+<section>
+    <h2>Завдання 7. Валідація даних форми</h2>
+
+    <form id="emailForm">
+        <input type="email" id="email" placeholder="Електронна пошта" required>
+        <button type="submit">Надіслати</button>
+    </form>
+
+    <script>
+        document.getElementById("emailForm").onsubmit = function (event) {
+            const email = document.getElementById("email").value;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                alert("Невірний формат електронної пошти!");
+                event.preventDefault();
+            }
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 8 -->
+<section>
+    <h2>Завдання 8. Зміна атрибутів</h2>
+
+    <img id="image" src="https://via.placeholder.com/150" alt="Зображення">
+    <br>
+    <button id="changeImage">Змінити зображення</button>
+
+    <script>
+        document.getElementById("changeImage").onclick = function () {
+            document.getElementById("image").src =
+                "https://via.placeholder.com/150/ff0000";
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 9 -->
+<section>
+    <h2>Завдання 9. Використання класів</h2>
+
+    <p id="styledText">Цей текст стане червоним.</p>
+    <button id="addClassButton">Додати клас</button>
+
+    <script>
+        document.getElementById("addClassButton").onclick = function () {
+            document.getElementById("styledText").classList.add("red");
+        };
+    </script>
+</section>
+
+<!-- ЗАВДАННЯ 10 -->
+<section>
+    <h2>Завдання 10. Публікація</h2>
+    <p>
+        Вебсторінка опублікована на безкоштовному хостингу
+        <strong>GitHub Pages / Netlify</strong>.
+        Посилання додається у звіт.
+    </p>
+</section>
+
+</body>
+</html>
